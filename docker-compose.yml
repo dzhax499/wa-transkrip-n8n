@@ -10,8 +10,7 @@ services:
       - WAHA_API_KEY=${WAHA_API_KEY:-ganti-api-key-waha-kamu}
       - WAHA_DASHBOARD_USERNAME=${WAHA_DASHBOARD_USERNAME:-admin}
       - WAHA_DASHBOARD_PASSWORD=${WAHA_DASHBOARD_PASSWORD:-admin123}
-      - WHATSAPP_HOOK_URL=http://n8n:5678/webhook/wa-transkrip
-      - WHATSAPP_HOOK_EVENTS=message.any
+      # Webhook diatur di level session lewat scripts/start-waha-session.* agar tidak double-trigger
       - WHATSAPP_RESTART_ALL_SESSIONS=True
       - WHATSAPP_FILES_LIFETIME=3600
       - TZ=${TZ:-Asia/Jakarta}
@@ -43,7 +42,7 @@ services:
       - AUTO_TRANSCRIBE_SELF_CHAT=${AUTO_TRANSCRIBE_SELF_CHAT:-false}
       - GROQ_API_KEY=${GROQ_API_KEY:-}
       - GROQ_API_URL=${GROQ_API_URL:-https://api.groq.com/openai/v1/chat/completions}
-      - GROQ_MODEL=${GROQ_MODEL:-llama-3.3-70b-versatile}
+      - GROQ_MODEL=${GROQ_MODEL:-openai/gpt-oss-120b}
       - OFFWA_OWNER_NAME=${OFFWA_OWNER_NAME:-pemilik nomor ini}
       - OFFWA_DEFAULT_REASON=${OFFWA_DEFAULT_REASON:-sedang sibuk atau offline sementara}
       - OFFWA_REPLY_PREFIX=${OFFWA_REPLY_PREFIX:-}
