@@ -34,6 +34,7 @@ services:
       - WEBHOOK_URL=http://n8n:5678/
       - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
       - NODE_FUNCTION_ALLOW_BUILTIN=fs
+      - OFFWA_STATE_FILE=/home/node/.n8n/offwa-state.json
       - WAHA_API_KEY=${WAHA_API_KEY:-ganti-api-key-waha-kamu}
       - WHISPER_API_URL=${WHISPER_API_URL:-http://whisper:8000/v1/audio/transcriptions}
       - WHISPER_API_KEY=${WHISPER_API_KEY:-no-key-required}
