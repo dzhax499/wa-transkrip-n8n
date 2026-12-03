@@ -1,0 +1,87 @@
+services:
+  waha:
+    image: devlikeapro/waha:latest
+    container_name: wa-transkrip-waha
+    restart: unless-stopped
+    ports:
+      - "${WAHA_PORT:-3000}:3000"
+    environment:
+      - WHATSAPP_DEFAULT_ENGINE=${WAHA_ENGINE:-NOWEB}
+      - WAHA_API_KEY=${WAHA_API_KEY:-ganti-api-key-waha-kamu}
+      - WAHA_DASHBOARD_USERNAME=${WAHA_DASHBOARD_USERNAME:-admin}
+      - WAHA_DASHBOARD_PASSWORD=${WAHA_DASHBOARD_PASSWORD:-admin123}
+      - WHATSAPP_HOOK_URL=http://n8n:5678/webhook/wa-transkrip
+      - WHATSAPP_HOOK_EVENTS=message.any
+      - WHATSAPP_RESTART_ALL_SESSIONS=True
+      - WHATSAPP_FILES_LIFETIME=3600
+      - TZ=${TZ:-Asia/Jakarta}
+    volumes:
+      - waha-sessions:/app/.sessions
+    networks:
+      - wa-transkrip-net
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: wa-transkrip-n8n
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      - GENERIC_TIMEZONE=${TZ:-Asia/Jakarta}
+      - TZ=${TZ:-Asia/Jakarta}
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://n8n:5678/
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      - WAHA_API_KEY=${WAHA_API_KEY:-ganti-api-key-waha-kamu}
+      - WHISPER_API_URL=${WHISPER_API_URL:-http://whisper:8000/v1/audio/transcriptions}
+      - WHISPER_API_KEY=${WHISPER_API_KEY:-no-key-required}
+      - WHISPER_MODEL=${WHISPER_MODEL:-Systran/faster-whisper-small}
+      - WHISPER_LANGUAGE=${WHISPER_LANGUAGE:-id}
+      - MY_WA_CHAT_ID=${MY_WA_CHAT_ID:-}
+      - AUTO_TRANSCRIBE_SELF_CHAT=${AUTO_TRANSCRIBE_SELF_CHAT:-false}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - GROQ_API_URL=${GROQ_API_URL:-https://api.groq.com/openai/v1/chat/completions}
+      - GROQ_MODEL=${GROQ_MODEL:-llama-3.3-70b-versatile}
+      - OFFWA_OWNER_NAME=${OFFWA_OWNER_NAME:-pemilik nomor ini}
+      - OFFWA_DEFAULT_REASON=${OFFWA_DEFAULT_REASON:-sedang sibuk atau offline sementara}
+      - OFFWA_REPLY_PREFIX=${OFFWA_REPLY_PREFIX:-}
+      - OFFWA_COOLDOWN_SEC=${OFFWA_COOLDOWN_SEC:-5}
+      - OFFWA_SYSTEM_PROMPT=${OFFWA_SYSTEM_PROMPT:-}
+    volumes:
+      - n8n-data:/home/node/.n8n
+      - ./workflows:/files/workflows:ro
+    depends_on:
+      - waha
+    networks:
+      - wa-transkrip-net
+
+  # Engine STT Open-Source Lokal (Faster-Whisper via Speaches — OpenAI-compatible API)
+  # Kalau mau pakai Groq Whisper (tanpa beban CPU/RAM lokal), cukup jalankan:
+  #   docker compose up -d waha n8n
+  # lalu ganti WHISPER_API_URL, WHISPER_MODEL, dan WHISPER_API_KEY di file .env
+  whisper:
+    image: ghcr.io/speaches-ai/speaches:latest-cpu
+    container_name: wa-transkrip-whisper
+    restart: unless-stopped
+    ports:
+      - "${WHISPER_PORT:-8000}:8000"
+    environment:
+      - WHISPER__INFERENCE_DEVICE=cpu
+      - WHISPER__COMPUTE_TYPE=int8
+      - PRELOAD_MODELS=["${WHISPER_MODEL:-Systran/faster-whisper-small}"]
+      - LOG_LEVEL=info
+    volumes:
+      - whisper-cache:/home/ubuntu/.cache/huggingface/hub
+    networks:
+      - wa-transkrip-net
+
+volumes:
+  waha-sessions:
+  n8n-data:
+  whisper-cache:
+
+networks:
+  wa-transkrip-net:
+    driver: bridge
