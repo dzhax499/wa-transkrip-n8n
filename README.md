@@ -46,6 +46,15 @@ Semua konfirmasi aktivasi/status dikirim ke **Ruang Kontrol** (default: chat **"
 
 > **RAG dari File:** Kamu juga bisa mengedit file [`knowledge/rag.md`](knowledge/rag.md) langsung di VPS (pisahkan tiap topik dengan `## Nama Topik`). Perubahan langsung dibaca otomatis tanpa perlu restart Docker!
 
+### 4. Ringkasan AI Chat / Grup (`!r` & `!r pv`)
+
+| Perintah | Lokasi Ketik | Hasil Dikirim Ke |
+|---|---|---|
+| `!r` atau `!r 100` *(default 50, maks 150 pesan)* | Chat grup / pribadi mana saja | Langsung membalas ringkasan di **chat / grup tersebut** |
+| `!r pv` atau `!r pv 100` *(alias: `!ringkas pv`)* | Chat grup / pribadi mana saja | Dikirim **privat ke Ruang Kontrol** (grup `/setcontrol` atau chat "Saya") |
+
+> Ringkasan otomatis dibagi menjadi *Topik Utama*, *Info / Keputusan Penting*, dan *Jadwal / Tugas / Action Item* memakai Groq AI (`0 MB` disk tambahan).
+
 ---
 
 ## Arsitektur Singkat
