@@ -47,6 +47,8 @@ services:
       - OFFWA_DEFAULT_REASON=${OFFWA_DEFAULT_REASON:-sedang sibuk atau offline sementara}
       - OFFWA_REPLY_PREFIX=${OFFWA_REPLY_PREFIX:-}
       - OFFWA_COOLDOWN_SEC=${OFFWA_COOLDOWN_SEC:-5}
+      - OFFWA_TYPING_MIN_SEC=${OFFWA_TYPING_MIN_SEC:-5}
+      - OFFWA_TYPING_MAX_SEC=${OFFWA_TYPING_MAX_SEC:-15}
       - OFFWA_SYSTEM_PROMPT=${OFFWA_SYSTEM_PROMPT:-}
     volumes:
       - n8n-data:/home/node/.n8n

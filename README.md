@@ -50,8 +50,9 @@ WhatsApp (nomor kamu)
               │     └─ Kirim hasil transkrip via WAHA (/api/sendText)
               └─ [fromMe=false] Chat pribadi masuk saat /offwa aktif
                     ├─ Cek status (khusus chat / global & tidak dikecualikan) + cooldown
-                    ├─ POST ke Groq Chat Completions (openai/gpt-oss-120b)
-                    └─ Kirim balasan AI via WAHA (/api/sendText)
+                    ├─ Jeda 1-3 detik -> Tandai dibaca (/api/sendSeen) -> Mulai mengetik (/api/startTyping)
+                    ├─ Jeda acak mengetik 5-15 detik -> POST ke Groq Chat Completions (openai/gpt-oss-120b)
+                    └─ Berhenti mengetik (/api/stopTyping) -> Kirim balasan AI via WAHA (/api/sendText)
 ```
 
 ---
