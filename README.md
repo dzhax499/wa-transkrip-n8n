@@ -21,18 +21,30 @@ Perintah kontrol hanya bisa dipicu dari nomor WhatsApp kamu sendiri (`fromMe: tr
 
 ### 2. Mode `/offwa` (AI Auto-Reply Groq — Global & Khusus Orang Tertentu)
 
-Semua konfirmasi aktivasi/status dikirim secara privat ke chat **"Saya"**. AI **hanya membalas chat pribadi** (grup & status/broadcast selalu diabaikan) dan mengingat konteks singkat percakapan (hingga 6 pesan terakhir dalam 30 menit).
+Semua konfirmasi aktivasi/status dikirim ke **Ruang Kontrol** (default: chat **"Saya"**, atau bisa dipindah ke **grup khusus** lewat `/setcontrol`). AI **hanya membalas chat pribadi** (grup & status/broadcast selalu diabaikan), **menyapa sekali saja di pesan pertama** lalu langsung menjawab pertanyaan selanjutnya dengan memori percakapan (hingga 20 pesan / 6 jam) + **RAG manual**.
 
 | Mode | Perintah | Lokasi Ketik | Fungsi |
 |---|---|---|---|
-| **Global ON** | `/offwa` atau `/offwa lagi di jalan` | Chat **"Saya"** | Aktifkan AI untuk **semua chat pribadi** (bisa tambah alasan opsional) |
+| **Global ON** | `/offwa` atau `/offwa lagi di jalan` | Ruang Kontrol / Chat "Saya" | Aktifkan AI untuk **semua chat pribadi** (bisa tambah alasan opsional) |
 | **Global ON (eksplisit)** | `/offwa global lagi rapat` | Chat mana saja | Aktifkan AI global dari chat mana saja |
-| **Khusus 1 Orang ON (diam-diam)** | `/offwa 08123456789` atau `/offwa 08123456789 lagi sibuk` | Chat **"Saya"** | Aktifkan AI hanya untuk nomor tersebut (tanpa mengirim teks perintah ke chat orangnya) |
+| **Khusus 1 Orang ON (diam-diam)** | `/offwa 08123456789` atau `/offwa 08123456789 lagi sibuk` | Ruang Kontrol / Chat "Saya" | Aktifkan AI hanya untuk nomor tersebut (tanpa mengirim teks perintah ke chat orangnya) |
 | **Khusus Chat Ini ON** | `/offwa sini` atau `/offwa` | Langsung di chat pribadi orang tsb | Aktifkan AI khusus untuk chat itu saja |
-| **Matikan Khusus 1 Orang** | `/onwa 08123456789` (atau `/onwa sini` di chat tsb) | Chat **"Saya"** / chat tsb | Matikan AI untuk orang tersebut (jika Global sedang ON, nomor ini otomatis dikecualikan) |
+| **Matikan Khusus 1 Orang** | `/onwa 08123456789` (atau `/onwa sini` di chat tsb) | Ruang Kontrol / chat tsb | Matikan AI untuk orang tersebut (jika Global sedang ON, nomor ini otomatis dikecualikan) |
 | **Matikan Global saja** | `/onwa global` | Chat mana saja | Matikan mode global, chat khusus tetap aktif |
-| **Matikan Semua** | `/onwa` (di chat "Saya") atau `/onwa semua` | Chat **"Saya"** | Matikan mode global **dan** semua chat khusus |
-| **Cek Status** | `/statuswa` atau `/offwa status` | Chat **"Saya"** | Lihat status Global, daftar nomor khusus aktif, dan daftar pengecualian |
+| **Matikan Semua** | `/onwa` atau `/onwa semua` | Ruang Kontrol / Chat "Saya" | Matikan mode global **dan** semua chat khusus (juga mereset memori sesi) |
+| **Cek Status** | `/statuswa` atau `/offwa status` | Ruang Kontrol / Chat "Saya" | Lihat status Global, ruang kontrol, daftar nomor khusus, dan jumlah catatan RAG |
+
+### 3. Ruang Kontrol di Grup Khusus (`/setcontrol`) & RAG Manual (`/rag`)
+
+| Fitur | Perintah | Fungsi |
+|---|---|---|
+| **Pindah Kontrol ke Grup** | `/setcontrol` (atau `/setgrup`) | Ketik di dalam grup WA pilihanmu — semua konfirmasi `/offwa`, `/rag`, dan hasil `!transkrip` akan dikirim ke grup itu (bisa juga simpan permanen di `CONTROL_CHAT_ID` pada `.env`) |
+| **Kembalikan ke Chat Saya** | `/resetcontrol` | Kembalikan tujuan kontrol & transkrip ke chat **"Saya"** |
+| **Tambah Pengetahuan RAG via WA** | `/rag tambah Judul \| Isi info` | Tambah catatan pengetahuan langsung lewat WA (misal jadwal, lokasi, FAQ) agar dipakai AI saat menjawab |
+| **Lihat Daftar RAG** | `/rag list` | Lihat daftar topik dari file `knowledge/rag.md` dan catatan yang ditambah lewat WA |
+| **Hapus / Reset RAG WA** | `/rag hapus <nomor>` atau `/rag reset` | Hapus item RAG yang ditambah lewat WA (isi file `knowledge/rag.md` tetap aman) |
+
+> **RAG dari File:** Kamu juga bisa mengedit file [`knowledge/rag.md`](knowledge/rag.md) langsung di VPS (pisahkan tiap topik dengan `## Nama Topik`). Perubahan langsung dibaca otomatis tanpa perlu restart Docker!
 
 ---
 
