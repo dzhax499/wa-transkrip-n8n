@@ -206,6 +206,19 @@
     },
     {
       "parameters": {
+        "jsCode": "const items = $input.all();\nconst allowedExts = new Set(['flac', 'mp3', 'mp4', 'mpeg', 'mpga', 'm4a', 'ogg', 'opus', 'wav', 'webm']);\n\nfor (const item of items) {\n  const bin = item.binary?.data;\n  if (!bin) continue;\n\n  const currentName = String(bin.fileName || 'voice.ogg');\n  const currentExt = String(bin.fileExtension || currentName.split('.').pop() || '').toLowerCase();\n\n  if (!allowedExts.has(currentExt)) {\n    const mime = String(bin.mimeType || '').toLowerCase();\n    let newExt = 'ogg';\n    if (mime.includes('mpeg') || mime.includes('mp3')) newExt = 'mp3';\n    else if (mime.includes('mp4') || mime.includes('m4a') || mime.includes('aac')) newExt = 'm4a';\n    else if (mime.includes('wav')) newExt = 'wav';\n    else if (mime.includes('webm')) newExt = 'webm';\n    else if (mime.includes('flac')) newExt = 'flac';\n\n    const base = currentName.replace(/\\.[^.]+$/, '') || 'voice';\n    bin.fileName = base + '.' + newExt;\n    bin.fileExtension = newExt;\n    if (!bin.mimeType || bin.mimeType === 'application/octet-stream') {\n      bin.mimeType = 'audio/' + newExt;\n    }\n  }\n}\n\nreturn items;"
+      },
+      "id": "node-normalize-audio-ext",
+      "name": "Normalisasi Ekstensi Audio",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        160
+      ]
+    },
+    {
+      "parameters": {
         "method": "POST",
         "url": "={{ $env.WHISPER_API_URL || 'http://whisper:8000/v1/audio/transcriptions' }}",
         "sendHeaders": true,
@@ -247,7 +260,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2100,
+        2320,
         160
       ]
     },
@@ -260,7 +273,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2340,
+        2560,
         160
       ]
     },
@@ -289,7 +302,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2580,
+        2800,
         160
       ]
     },
@@ -602,7 +615,7 @@
       "main": [
         [
           {
-            "node": "Transkrip Audio (Whisper)",
+            "node": "Normalisasi Ekstensi Audio",
             "type": "main",
             "index": 0
           }
@@ -630,13 +643,24 @@
           }
         ]
       ]
+    },
+    "Normalisasi Ekstensi Audio": {
+      "main": [
+        [
+          {
+            "node": "Transkrip Audio (Whisper)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "wa-transkrip-v2.2",
+  "versionId": "wa-transkrip-v2.3",
   "meta": {
     "instanceId": "wa-transkrip-n8n-local"
   },
