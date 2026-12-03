@@ -14,10 +14,10 @@ Perintah kontrol hanya bisa dipicu dari nomor WhatsApp kamu sendiri (`fromMe: tr
 
 | Cara | Perintah | Hasil Dikirim Ke |
 |---|---|---|
-| Reply VN/audio di chat mana saja (pribadi/grup) | `!transkrip` | Langsung membalas di **chat / grup yang bersangkutan** |
-| Reply VN/audio di chat mana saja (mode diam-diam) | `!transkrip privat` (atau `!transkrip saya`) | **Ruang Kontrol** (grup `/setcontrol` atau chat "Saya") |
-| Forward VN/audio ke Ruang Kontrol / chat "Saya", lalu kirim teks | `!transkrip` | Langsung di chat tersebut |
-| *(Opsional)* Set `AUTO_TRANSCRIBE_SELF_CHAT=true` di `.env` | Cukup forward VN ke Ruang Kontrol / chat "Saya" | Otomatis langsung ditranskrip tanpa ketik `!transkrip` |
+| Reply VN/audio di chat mana saja (pribadi/grup) | `!tr` *(alias: `!transkrip`)* | Langsung membalas di **chat / grup yang bersangkutan** |
+| Reply VN/audio di chat mana saja (mode diam-diam) | `!tr pv` *(alias: `!transkrip privat`)* | **Ruang Kontrol** (grup `/setcontrol` atau chat "Saya") |
+| Forward VN/audio ke Ruang Kontrol / chat "Saya", lalu kirim teks | `!tr` | Langsung di chat tersebut |
+| *(Opsional)* Set `AUTO_TRANSCRIBE_SELF_CHAT=true` di `.env` | Cukup forward VN ke Ruang Kontrol / chat "Saya" | Otomatis langsung ditranskrip tanpa ketik `!tr` |
 
 ### 2. Mode `/offwa` (AI Auto-Reply Groq — Global & Khusus Orang Tertentu)
 
